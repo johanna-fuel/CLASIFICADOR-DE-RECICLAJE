@@ -1,4 +1,7 @@
 #  Clasificador de Reciclaje Inteligente — Proyecto 4
+Estudiantes
+Johanna Fuel y Ana Sarango  — Proyecto 4, Inteligencia Artificial
+Fecha: 28 Agosto 2026
 
 > **Inteligencia Artificial | Transfer Learning | MobileNetV2**
 > Sistema que clasifica residuos en tiempo real mediante cámara web en 3 categorías: **Orgánico, Reciclable y No reciclable**.
@@ -102,6 +105,4 @@ Interfaz gráfica amigable con instrucciones de reciclaje
  Conclusión
 El proyecto cumple con todos los requisitos establecidos: se implementó un modelo mediante Transfer Learning, se alcanzó y superó la meta de precisión (75%), se generaron las métricas y visualizaciones correspondientes, y se desplegó una aplicación funcional en tiempo real mediante cámara web.
 
-Autor
-Johanna Fuel y Ana Sarango  — Proyecto 4, Inteligencia Artificial
-Fecha: 28 Agosto 2026
+
