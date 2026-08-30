@@ -53,7 +53,7 @@ datos_validacion = generador_validacion.flow_from_directory(
     shuffle=False
 )
 
-print("\n✅ Clases detectadas:", datos_entrenamiento.class_indices)
+print("\n Clases detectadas:", datos_entrenamiento.class_indices)
 
 # ---------------------- CONSTRUIR MODELO ----------------------
 # Transfer Learning: MobileNetV2 sin capas finales
@@ -62,7 +62,7 @@ base_model = MobileNetV2(
     include_top=False,
     input_shape=(ANCHO, ALTO, 3)
 )
-base_model.trainable = False  # Congelar pesos = Extracción de Características
+base_model.trainable = False  
 
 # Añadir capas personalizadas
 x = base_model.output
@@ -80,7 +80,7 @@ modelo.compile(
     metrics=["accuracy"]
 )
 
-print("\n✅ Modelo construido. Iniciando entrenamiento...")
+print("\n Modelo construido. Iniciando entrenamiento...")
 
 # ---------------------- ENTRENAR ----------------------
 historial = modelo.fit(
@@ -92,7 +92,7 @@ historial = modelo.fit(
 # ---------------------- GUARDAR MODELO ----------------------
 os.makedirs("modelo", exist_ok=True)
 modelo.save(RUTA_GUARDADO)
-print(f"\n✅ Modelo guardado en: {RUTA_GUARDADO}")
+print(f"\n Modelo guardado en: {RUTA_GUARDADO}")
 
 # ---------------------- GRÁFICAS DE RENDIMIENTO ----------------------
 plt.figure(figsize=(12, 4))
@@ -119,7 +119,7 @@ plt.grid(True, alpha=0.3)
 
 plt.tight_layout()
 plt.savefig("modelo/graficas_entrenamiento.png")
-print("✅ Gráficas guardadas en: modelo/graficas_entrenamiento.png")
+print(" Gráficas guardadas en: modelo/graficas_entrenamiento.png")
 
 # ---------------------- MATRIZ DE CONFUSIÓN ----------------------
 datos_validacion.reset()
@@ -137,21 +137,21 @@ plt.ylabel("Clase Real")
 plt.xlabel("Clase Predicha")
 plt.tight_layout()
 plt.savefig("modelo/matriz_confusion.png")
-print("✅ Matriz de confusión guardada en: modelo/matriz_confusion.png")
+print(" Matriz de confusión guardada en: modelo/matriz_confusion.png")
 
 # Reporte de clasificación
 reporte = classification_report(etiquetas_reales, etiquetas_predichas,
                                  target_names=ETIQUETAS)
 print("\n" + "="*50)
-print("📊 REPORTE DE RENDIMIENTO:")
+print(" REPORTE DE RENDIMIENTO:")
 print("="*50)
 print(reporte)
 
 # Precisión final
 acc_final = historial.history["val_accuracy"][-1]
-print(f"\n🎯 Accuracy de validación final: {acc_final:.2%}")
+print(f"\n Accuracy de validación final: {acc_final:.2%}")
 if acc_final >= 0.75:
-    print("✅ ¡Se alcanzó la meta de precisión (≥75%)!")
+    print(" ¡Se alcanzó la meta de precisión (≥75%)!")
 else:
-    print("⚠️  No se alcanzó la meta. Se recomienda añadir más imágenes o ajustar el modelo.")
+    print("  No se alcanzó la meta. Se recomienda añadir más imágenes o ajustar el modelo.")
     

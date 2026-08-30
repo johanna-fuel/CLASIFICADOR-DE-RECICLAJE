@@ -17,15 +17,15 @@ COLORES = {
     "No reciclable": (0, 0, 255)   # Rojo
 }
 MENSAJES_EDUCATIVOS = {
-    0: "✅ Composta o devolver a la naturaleza",
-    1: "🔄 Limpiar y depositar en contenedor de reciclaje",
-    2: "⚠️ Llevar a disposición final o punto especial"
+    0: " Composta o devolver a la naturaleza",
+    1: " Limpiar y depositar en contenedor de reciclaje",
+    2: " Llevar a disposición final o punto especial"
 }
 
 # ---------------------- CARGAR MODELO ----------------------
-print("🔄 Cargando modelo...")
+print(" Cargando modelo...")
 modelo = load_model(RUTA_MODELO)
-print("✅ Modelo cargado. Iniciando cámara...")
+print(" Modelo cargado. Iniciando cámara...")
 
 # ---------------------- INICIAR CÁMARA ----------------------
 camara = cv2.VideoCapture(0)  # 0 = cámara predeterminada
@@ -33,10 +33,10 @@ camara.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
 camara.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
 
 if not camara.isOpened():
-    print("❌ No se pudo acceder a la cámara")
+    print(" No se pudo acceder a la cámara")
     exit()
 
-print("\n📷 Cámara activa. Muestra un objeto a la cámara.")
+print("\n Cámara activa. Muestra un objeto a la cámara.")
 print("Presiona 'q' para salir.\n")
 
 # ---------------------- BUCLE EN TIEMPO REAL ----------------------
@@ -74,7 +74,7 @@ while True:
                     (20, y_pos), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
         y_pos += 25
 
-    cv2.imshow("🗑️ Clasificador de Reciclaje Inteligente", cuadro)
+    cv2.imshow(" Clasificador de Reciclaje Inteligente", cuadro)
 
     # Salir con tecla 'q'
     if cv2.waitKey(1) & 0xFF == ord('q'):
@@ -83,4 +83,4 @@ while True:
 # ---------------------- LIMPIEZA ----------------------
 camara.release()
 cv2.destroyAllWindows()
-print("\n✅ Aplicación cerrada correctamente.")
+print("\n Aplicación cerrada correctamente.")
